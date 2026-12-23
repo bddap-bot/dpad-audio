@@ -64,7 +64,6 @@ RACK = {
   "stages": { "<key>": { "on": false, "wet": 0.3, /* per-stage params, e.g. */
                          "time": 0.31, "fb": 0.4 } }
 }
-```
 
 MAPPING = {
   "src": "none",                 // none | adsr | lfo | midi | slider
