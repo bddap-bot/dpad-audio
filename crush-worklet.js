@@ -1,5 +1,5 @@
 // Bus bitcrush for the post-fx panel — the same decimation/quantization as
-// the per-note crush (crushParams in synth.js), applied to the whole mix as
+// the per-note crush (crushParams in synth.js), as
 // a realtime chain stage.
 import { crushParams } from './synth.js';
 

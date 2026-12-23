@@ -5,13 +5,12 @@ note, so entering a combo is playing a melody. Mappings are pure functions
 `(comboState, press) -> soundEvent` in `schemes/` — combo state carries the
 path so far, depth, and unlock set, so a scheme can vary pitch, detune, and
 timbre with where you are in combo space, not just which key you hit. Pick
-scheme and scale from the page; adding a scheme is one new file plus one
-registry line in `app.js`.
+scheme and scale from the page; adding a scheme is one new file plus an import
+and a `SCHEMES` entry in `app.js`.
 
-The synth (`synth.js`) is a buffer-rendered port of the in-game instrument
-(`bddap/rl` `crab-world/src/instrument.rs` — the source of truth): additive
-partials, twin detuned voices, per-partial decay, bitcrush pre-gain, and
-polyphony attenuation. `heldbreath` is the shipped scheme; its ✓/✗ buttons
+The synth (`synth.js`) is buffer-rendered: additive
+partials, twin detuned voices, per-partial decay, and bitcrush pre-gain.
+`heldbreath` is the default scheme; its ✓/✗ buttons
 trigger the completion cadences (exhale chord / deceptive cadence).
 
 All exploration controls live on a collapsible, independently scrolling
@@ -24,17 +23,13 @@ of 20 waveforms and its own effect rack, so a scheme's expressive curve
 passes through; **post-fx** racks are bypassable wet/dry chains (bitcrush,
 resonant filter, chorus/flanger, phaser, ring mod, distortion, delay, reverb,
 compressor), reorderable with the ▲▼ buttons per effect — one master rack
-plus one per layer — for picking effects by ear before anything ships
-in-game — nothing in them exists in-game yet. The **config** panel imports
+plus one per layer — for picking effects by ear. The **config** panel imports
 and exports the same object the hash carries, as editable JSON.
 
 **Config schema** — the whole page state is ONE JSON object; the URL hash
 carries it URL-encoded (`#%7B%22scheme%22...`), and the config panel's
 import/export moves the identical object as text — one schema, three doors.
-This is the interface the in-game chain is rebuilt from — the game-facing
-fields are `scheme`, `scale`, `layers`, `master`, `mods`, and `sliders`;
-`sidebar`/`devOpen`/`fxOpen`/`slOpen`/`dev` are page-only chrome a consumer
-ignores. Fields equal to
+Fields equal to
 their default are omitted (a URL/export holds only what changed; import uses
 replace semantics — missing fields reset to defaults, unknown keys are
 refused):
@@ -99,9 +94,7 @@ notes in a code walk the envelope; `lfo` free-runs `wave` at
 `slider` reads a custom slider. Dev and layer params sample the mapping at
 note trigger (unmapped params keep the exact per-note transform semantics);
 live FX params re-evaluate continuously. The base slider keeps showing the
-unmodulated value. A `min` above `max` pins the result at `max`. An in-game
-consumer skips `dev.*` mapping paths along with `dev` itself (page-only
-chrome).
+unmodulated value. A `min` above `max` pins the result at `max`.
 
 Keyboard: arrows or `wasd` play the d-pad; `c`/`Enter` accept, `x`/`Backspace`
 reject, `Esc` clears.
@@ -122,7 +115,7 @@ round-trips to identical state.
 The dev sliders shape the *test note* the pluck button fires; the layers shape
 *every* note (scheme presses, cadences, and the pluck).
 
-Tests: `node test.js` (synth/scheme math parity) and `./dom-test.sh`
+Tests: `node test.js` (synth/scheme math) and `./dom-test.sh`
 (headless-chromium boot + hash round-trip; needs `chromium` on PATH).
 
 **Live: https://bddap-bot.github.io/dpad-audio/**

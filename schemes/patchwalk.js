@@ -3,8 +3,6 @@
 // press adds a direction-specific delta to a continuous patch vector, step
 // size shrinking geometrically with depth — regions far apart, neighborhoods
 // close, so a code is a WALK whose sound says where you are, eyes closed.
-// Deltas are additive+clamped, so permuted codes converge on (nearly) the
-// same destination patch while sounding like different performances en route.
 // Depth drags register down and detune up — deep space is darker, wider.
 
 import { degreeToFreq } from './lib.js';
@@ -13,7 +11,7 @@ import { degreeToFreq } from './lib.js';
 // axes (brightness, inharm, breath, warmth, shimmer); the synth renders
 // brightness directly and warmth maps to decay length.
 // TODO: inharm/breath/shimmer need partial-ratio, noise, and chorus controls
-// the synth doesn't expose — folded into brightness so the walk stays audible.
+// the synth doesn't expose.
 const ROOT_PATCH = { brightness: 0.35, inharm: 0.15, breath: 0.2, warmth: 0.7 };
 const DELTA = {
   L: { brightness: +0.18, inharm: +0.55, breath: -0.1, warmth: -0.25 }, // glass

@@ -12,7 +12,7 @@ trap 'kill "$srv" 2>/dev/null' EXIT
 sleep 0.5
 
 # --virtual-time-budget makes --dump-dom wait for the harness's async work
-# (two iframe loads + settle timers) instead of dumping at first onload.
+# instead of dumping at first onload.
 dom=$(chromium --headless=new --disable-gpu --no-sandbox \
   --virtual-time-budget=30000 \
   --dump-dom "http://127.0.0.1:$port/dom-test.html" 2>/dev/null)

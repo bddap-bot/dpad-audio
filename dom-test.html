@@ -198,10 +198,9 @@ try {
     fail('post-reload fx tick inert: ' + (rec2[rec2.length - 1] ?? 'no writeback') + ', want ≈1.28');
   f2.remove();
 
-  // Mod mappings must have an EFFECT (dpad-audio#5), not just round-trip:
+  // Mod mappings must have an EFFECT, not just round-trip:
   // a mapped param's applied value tracks its source — live via the FX tick,
-  // and at note trigger for layer params. This is the assertion whose absence
-  // let the inert-mappings bug ship green. Runs after the round-trip: it
+  // and at note trigger for layer params. Runs after the round-trip: it
   // mutates live config/slider state, which must not pollute s1 vs s2.
   const probe = w1.__modProbe;
   if (!probe) {
@@ -233,8 +232,8 @@ try {
     if (dRec.length < 2 || Math.abs(last(dRec) - 0.99) > 0.02)
       fail('delay.time writeback did not return with the source: ' + last(dRec) + ', want ≈0.99 (not base 0.7)');
 
-    // Note trigger: re-point l2.pitch at custom slider 2; 0→1 adds amount 0.5
-    // of the ±24 range = +12 semis = ×2 freq over the slider-at-0 render.
+    // Note trigger: re-point l2.pitch at custom slider 2; 0→1 runs from
+    // base 12 into the +24 clamp = +12 semis = ×2 freq over the slider-at-0 render.
     const m2 = probe.cfg.mods['l2.pitch'];
     Object.assign(m2, { src: 'slider', slot: 1, offset: 0, amount: 0.5, min: 0, max: 1 });
     const spec = { onsetS: 0, freqHz: 220, detuneCents: 0, tauS: 1, brightness: 0, crush: 0, gain: 1 };

@@ -1,6 +1,4 @@
-// heldbreath — THE in-game scheme; bddap/rl crab-world/src/instrument.rs is
-// the source of truth and this file tracks it (parity sync 2026-08-25).
-// An unresolved combo is a held breath: presses are intervals relative to the
+// heldbreath — an unresolved combo is a held breath: presses are intervals relative to the
 // melody so far, depth is a felt tension gradient (twin-voice detune +
 // bitcrush), and the first press shades the whole phrase's brightness.
 // Completion is a cadence (the ✓/✗ buttons): accept exhales a chord spelled
@@ -62,7 +60,7 @@ export default function heldbreath(state, press) {
 // visited (most recent four, ≥2 semitones apart, in visit order) strummed as
 // a pure chord — detune and crush collapse to zero — landing longest and
 // loudest on the home octave. Unknown: a deceptive cadence a half-step off
-// home (the one out-of-scale interval), keeping the accumulated detune+crush
+// home, keeping the accumulated detune+crush
 // and damping early — the breath is not released.
 export function resolve(state, accepted) {
   const scale = state.scale;
@@ -116,4 +114,4 @@ export function resolve(state, accepted) {
   ];
 }
 
-export const label = 'heldbreath (in-game)';
+export const label = 'heldbreath';

@@ -1,10 +1,7 @@
 import { waveFn } from './waves.js';
 
-// Buffer-rendered pluck synth, ported from the in-game instrument
-// (bddap/rl crab-world/src/instrument.rs) — parity with the game is the
-// contract, so notes are synthesized sample-by-sample with the same math
-// (additive partials, twin detuned voices, per-partial decay, bitcrush
-// PRE-gain) rather than approximated with an oscillator graph.
+// Buffer-rendered pluck synth: additive partials, twin detuned voices,
+// per-partial decay, bitcrush PRE-gain.
 
 // Loudness ceiling. 0.35, not 0.5: the accepted-cadence's overlapping notes
 // summed to full scale and clipped, heard as a hard edge on the chime.
@@ -16,8 +13,8 @@ const PARTIAL_BASE = [1.0, 0.25, 0.08];
 
 const clamp01 = (v) => Math.max(0, Math.min(1, v));
 
-// Crush intensity → sample-hold decimation + amplitude quantization. The 25%
-// entry point holds every 3rd sample at ~10 bits; full crush ~4 bits. Shared
+// Crush intensity → sample-hold decimation + amplitude quantization. 25%
+// holds every 3rd sample at ~10 bits; full crush ~4 bits. Shared
 // with crush-worklet.js so the per-note and bus crush can't drift apart.
 export function crushParams(amt) {
   return {
@@ -26,11 +23,10 @@ export function crushParams(amt) {
   };
 }
 
-// A NoteSpec mirrors the game's: { onsetS (optional, default 0), freqHz,
+// A NoteSpec: { onsetS (optional, default 0), freqHz,
 // detuneCents, tauS, brightness 0..1, crush 0..1, gain }. tauS is the
 // amplitude time constant; the note rings ~7τ (the page-facing "decay to
-// silence" is 7× this). Playground extensions (dpad-audio#3), all optional
-// so game-parity specs pass through untouched: `wave` (a waves.js name,
+// silence" is 7× this). Also optional (dpad-audio#3): `wave` (a waves.js name,
 // default sine — the partials' oscillator shape), `vibRateHz` +
 // `vibDepthCents` (pitch vibrato on the whole note).
 function makeVoice(spec, sr) {

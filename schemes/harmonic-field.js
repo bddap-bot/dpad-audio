@@ -4,11 +4,10 @@
 // lattice point: different melody, identical arrival harmony.
 //
 // The sketch sounded each node as lead + a third-stack pad rooted at the
-// chord axis; the synth renders one voice per press, so here U/D presses
+// chord axis; a scheme returns one note per press, so here U/D presses
 // sound the melody note and L/R presses sound the chord root you moved to,
 // an octave down — the axis split stays audible as register + interval.
-// TODO: the pad chord under the lead needs a multi-voice event the synth
-// can't render. (The sketch's unlock-widening scale is the playground's
+// (The sketch's unlock-widening scale is the playground's
 // scale picker; everything is unlocked here.)
 
 import { degreeToFreq } from './lib.js';

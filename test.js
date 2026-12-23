@@ -1,5 +1,4 @@
-// Parity checks against crab-world/src/instrument.rs — `node test.js`.
-// Mirrors the rust tests that cover the ported math; the DOM/AudioContext
+// Synth and scheme checks — `node test.js`. The DOM/AudioContext
 // halves (app.js, fx.js) are exercised in-browser, not here.
 import assert from 'node:assert/strict';
 import heldbreath, { resolve } from './schemes/heldbreath.js';
@@ -167,4 +166,4 @@ for (const wave of WAVE_NAMES) {
   }
 }
 
-console.log('parity tests pass');
+console.log('tests pass');

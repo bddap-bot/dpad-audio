@@ -9,8 +9,7 @@ import { buildRack, connectLimited, DEFAULT_ORDER } from './fx.js';
 import { WAVE_NAMES } from './waves.js';
 import { MOD_SOURCES, MIDI_FIELDS, MOD_DEFAULT, MOD_PROPS, mapValue, lfoLevel, adsrLevel } from './mod.js';
 
-// Adding a scheme = one file in schemes/ + one entry here. `resolve` (optional)
-// gives the scheme completion cadences, triggered by the ✓/✗ buttons.
+// `resolve` (optional) gives the scheme completion cadences, triggered by the ✓/✗ buttons.
 const SCHEMES = {
   heldbreath: { fn: heldbreath, label: heldbreathLabel, resolve: heldbreathResolve },
   relative: { fn: relative, label: relativeLabel },
@@ -52,7 +51,7 @@ const DEV_SLIDERS = [
   { key: 'gain', label: 'gain', min: 0, max: 1, step: 0.01, def: 0.8 },
 ];
 
-// --- audio: notes render to buffers via the parity synth, then run through
+// --- audio: notes render to buffers via synth.js, then run through
 // the post-fx racks. Created suspended; first tap resumes (mobile unlock). ---
 // No webkitAudioContext fallback: browsers that need the prefix predate the
 // ES modules and AudioWorklet this app requires anyway.
@@ -69,8 +68,8 @@ const layerRacks = [1, 2, 3].map(() => {
   return rack;
 });
 
-// --- config: ONE JSON object is the whole page state (the rl#410
-// interface — schema in the README). The hash carries it URL-encoded;
+// --- config: ONE JSON object is the whole page state (schema in
+// the README). The hash carries it URL-encoded;
 // import/export moves the same object as text; values equal to their default
 // are omitted, so a URL/export holds only what changed. ---
 const fromSliders = (defs) => Object.fromEntries(defs.map((s) => [s.key, s.def]));
@@ -246,7 +245,7 @@ const denormP = (p, n) => {
 
 // Per-note fields the synth tracks, published as 0..1 for the midi source.
 const MIDI = { progress: 0, pitch: 0, gate: 0, gain: 0, brightness: 0, crush: 0 };
-let gateOnS = null; // adsr gate: press opens (retrigger), clear/cadence closes
+let gateOnS = null;
 let gateOffS = null;
 const nowS = () => performance.now() / 1000;
 
@@ -331,7 +330,7 @@ function ensureAudio() {
 }
 
 function playPhrase(specs) {
-  // Parity: attenuate new phrases by the count still sounding, keeping the
+  // Attenuate new phrases by the count still sounding, keeping the
   // summed output out of hard clipping on fast codes. Counted per phrase,
   // not per layer — layers are one musical event.
   const atten = 1 / (1 + 0.3 * livePhrases);
@@ -367,7 +366,7 @@ function comboState() {
   return {
     path: [...path],
     depth: path.length,
-    unlocks: new Set(), // playground: everything unlocked; here for scheme parity
+    unlocks: new Set(),
     scale: SCALES[cfg.scale].semis,
     rootHz: ROOT_HZ,
   };
@@ -506,7 +505,7 @@ window.addEventListener('keydown', (e) => {
   }
 });
 
-// --- generic control rows (shared by the dev + fx panels) ---
+// --- generic control rows ---
 // Log-scaled sliders (filter cutoff) move in log-space; display stays real.
 function sliderRow(p, value, onInput, onChange, modPath) {
   const row = document.createElement('label');
@@ -953,7 +952,7 @@ window.__modProbe = { cfg, mval, lastSet, FX_BIND, layerNote, devSpec, layers };
   const setOpen = (open) => {
     document.body.classList.toggle('sb-open', open);
     // Closed = offscreen but still in the DOM; inert keeps Tab and screen
-    // readers from wandering into ~100 invisible controls.
+    // readers from wandering into invisible controls.
     aside.inert = !open;
     btn.textContent = open ? '✕' : '🎛';
     btn.setAttribute('aria-expanded', String(open));

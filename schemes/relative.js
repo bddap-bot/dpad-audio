@@ -1,5 +1,3 @@
-// Pentatonic relative walk (default scheme).
-//
 // A scheme is a pure function (comboState, press) -> NoteSpec (see synth.js).
 //   comboState: { path, depth, unlocks, scale, rootHz }
 //     path:   presses so far, NOT including this one, e.g. ['U','R']

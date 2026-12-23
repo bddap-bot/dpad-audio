@@ -1,5 +1,4 @@
-// Post-fx exploration chain (dpad-audio#1). No post-processing exists in-game:
-// this panel is where effects get PICKED by ear before anything ships. Every
+// Post-fx exploration chain (dpad-audio#1). Every
 // stage is a dry/wet crossfade, wet-muted until enabled (nodes keep running —
 // simplicity over idle-DSP thrift); enabling lands on a musical default, not
 // a neutral one. A limiter sits before the destination so no combination of
